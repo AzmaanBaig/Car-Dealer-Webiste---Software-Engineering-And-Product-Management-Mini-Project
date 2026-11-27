@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; color-scheme: dark; }
+body { @apply bg-ink font-light text-bone antialiased; background-image: radial-gradient(60% 40% at 50% 0%, rgba(184,155,94,.07), transparent 70%); background-repeat: no-repeat; }
+h1, h2, h3 { @apply font-serif font-medium tracking-tight; }
+::selection { background: #b89b5e; color: #0b0a09; }
+select option { background: #151310; color: #ece6da; }
+
+.container-x { @apply mx-auto w-full max-w-[1280px] px-5 md:px-8; }
+.input { @apply w-full rounded-none border-0 border-b border-neutral-700 bg-transparent py-2 text-sm text-bone outline-none transition-colors placeholder:text-neutral-500 focus:border-accent; }
+.label { @apply mb-1 mt-4 block text-[10px] uppercase tracking-[.2em] text-neutral-500; }
+.btn { @apply inline-block cursor-pointer border border-bone/60 px-7 py-3 text-xs uppercase tracking-[.18em] text-bone transition hover:border-accent hover:bg-accent hover:text-ink disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-primary { @apply border-accent bg-accent text-ink hover:border-bone hover:bg-bone; }
+.btn-sm { @apply px-4 py-2 text-[10px]; }
+.tag { @apply text-[10px] uppercase tracking-[.22em] text-accent; }
+.th { @apply py-2 pr-3 text-left text-[10px] font-normal uppercase tracking-[.16em] text-neutral-500; }
+.td { @apply border-t border-line py-3 pr-3 align-top text-sm; }
+.rule { @apply mx-auto h-px w-16 bg-accent/70; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.fade-in { animation: fadeIn .6s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } }
+@keyframes bar { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@keyframes drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }

@@ -1,0 +1,32 @@
+'use client';
+import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { api } from '@/lib/api';
+
+const Ctx = createContext(null);
+export const useAuth = () => useContext(Ctx);
+
+export default function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    api.get('/auth/me').then((d) => setUser(d.user)).catch(() => setUser(null)).finally(() => setLoading(false));
+  }, []);
+
+  const login = useCallback(async (email, password) => {
+    const d = await api.post('/auth/login', { email, password });
+    setUser(d.user);
+    return d.user;
+  }, []);
+  const register = useCallback(async (form) => {
+    const d = await api.post('/auth/register', form);
+    setUser(d.user);
+    return d.user;
+  }, []);
+  const logout = useCallback(async () => {
+    await api.post('/auth/logout').catch(() => {});
+    setUser(null);
+  }, []);
+
+  return <Ctx.Provider value={{ user, setUser, loading, login, register, logout }}>{children}</Ctx.Provider>;
+}

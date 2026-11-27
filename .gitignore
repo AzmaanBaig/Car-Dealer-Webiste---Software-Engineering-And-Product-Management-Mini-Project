@@ -1,0 +1,6 @@
+node_modules
+.next
+.env
+.env.local
+backend/uploads/vehicles/*
+!backend/uploads/vehicles/.gitignore

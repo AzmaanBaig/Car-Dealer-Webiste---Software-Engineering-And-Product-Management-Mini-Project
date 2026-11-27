@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurex Motors — New &amp; Pre-Owned Cars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0a09;--soft:#151310;--line:#2a2620;--bone:#ece6da;--mute:#938a78;--accent:#b89b5e;--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--ink) radial-gradient(60% 40% at 50% 0,rgba(184,155,94,.08),transparent 70%) no-repeat;color:var(--bone);font:300 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.mute{color:var(--mute)}
+header{position:sticky;top:0;z-index:20;background:rgba(11,10,9,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font:600 20px var(--serif);letter-spacing:.38em}.logo i{color:var(--accent);font-style:normal}
+nav{margin-left:auto;display:flex;gap:26px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;flex-wrap:wrap}
+nav a:hover,nav a.on{color:var(--accent)}
+.btn{display:inline-block;border:1px solid rgba(236,230,218,.55);background:none;color:var(--bone);padding:12px 26px;font:400 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--ink)}.btn.p:hover{background:var(--bone);border-color:var(--bone)}
+.btn.s{padding:7px 14px;font-size:10px}
+.hero{position:relative;min-height:84vh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(70% 60% at 72% 30%,rgba(184,155,94,.22),transparent 70%),radial-gradient(50% 50% at 10% 100%,rgba(120,40,30,.18),transparent 70%)}
+.hero svg{position:absolute;right:0;bottom:0;width:min(1000px,120%);opacity:.9;animation:drift 14s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--ink),transparent 50%,rgba(11,10,9,.5))}
+.hero .wrap{position:relative;z-index:2;padding-bottom:90px}
+.hero h1{font-size:clamp(42px,7vw,80px);max-width:780px;margin:18px 0 20px}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+section.blk{padding:80px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;gap:16px}
+.head h2{font-size:clamp(32px,4vw,48px)}
+.grid{display:grid;gap:44px 28px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card .img{aspect-ratio:16/10;border:1px solid var(--line);overflow:hidden;transition:.3s}
+.card:hover .img{border-color:rgba(184,155,94,.6)}
+.card .img>*{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}.card:hover .img>*{transform:scale(1.05)}
+.card h3{font-size:26px;margin:4px 0}.card .price{font:500 21px var(--serif);margin-top:10px}
+.card .more{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}.card:hover .more{color:var(--bone)}
+.cats{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cats a{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--ink)}
+.cats a>*:first-child{width:100%;height:100%;opacity:.8;transition:transform .7s}.cats a:hover>*:first-child{transform:scale(1.05)}
+.cats span{position:absolute;left:0;right:0;bottom:0;padding:20px;background:linear-gradient(to top,rgba(11,10,9,.92),transparent);font:500 26px var(--serif)}
+.makers{display:flex;flex-wrap:wrap;gap:14px 34px;font:400 24px var(--serif);color:#b0a794}.makers a:hover{color:var(--bone);border-bottom:1px solid var(--accent)}
+.page{padding:48px 0 20px}.page h1{font-size:clamp(38px,5vw,60px)}.page .bar{width:56px;height:1px;background:var(--accent);margin:18px 0}
+.layout{display:grid;gap:44px;grid-template-columns:250px 1fr}
+@media(max-width:800px){.layout,.two{grid-template-columns:1fr!important}nav{gap:14px}}
+label{display:block;margin:16px 0 4px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+input,select,textarea{width:100%;background:none;border:0;border-bottom:1px solid #3a352c;color:var(--bone);padding:8px 0;font:300 14px var(--sans);outline:none;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+select option{background:var(--soft)}
+input[type=range]{accent-color:var(--accent);border:0;padding:0}
+.two{display:grid;gap:44px;grid-template-columns:1.4fr 1fr}
+.eq{display:grid;gap:44px;grid-template-columns:1fr 1fr}
+@media(max-width:800px){.eq{grid-template-columns:1fr}}
+.gallery .main{aspect-ratio:16/10;border:1px solid var(--line);overflow:hidden}.gallery .main>*{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}.thumbs>*{aspect-ratio:16/10;border-bottom:2px solid transparent;opacity:.65;cursor:pointer;overflow:hidden}.thumbs>.on,.thumbs>*:hover{opacity:1;border-color:var(--accent)}.thumbs>*>*{width:100%;height:100%;object-fit:cover;display:block}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.row span:first-child{color:var(--mute)}
+.panel{background:var(--soft);border:1px solid var(--line);padding:28px}.panel h3{font-size:28px;margin-bottom:6px}
+.note{border-left:2px solid var(--mute);background:var(--soft);padding:12px 16px;margin:14px 0;font-size:14px}.note.err{border-color:#c0504a}.note.ok{border-color:#5f9c6b}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font:400 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:8px 10px 8px 0}td{border-top:1px solid var(--line);padding:12px 10px 12px 0;vertical-align:top}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:30px 0}.tabs a{padding-bottom:12px;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--mute);cursor:pointer}.tabs a.on{border-color:var(--accent);color:var(--bone)}
+footer{margin-top:90px;border-top:1px solid var(--line);background:var(--soft);padding:60px 0;font-size:14px;color:#b0a794}
+footer .wrap{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}footer h4{font:400 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.loader{position:fixed;inset:0;z-index:99;background:var(--ink);display:flex;flex-direction:column;gap:22px;align-items:center;justify-content:center;transition:opacity .6s}
+.loader .logo{font-size:32px}.loader div{width:130px;height:1px;background:var(--line);overflow:hidden}.loader div:after{content:"";display:block;width:40%;height:1px;background:var(--accent);animation:bar 1s infinite ease-in-out}
+@keyframes bar{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.fade{animation:fade .6s both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><span class="logo">AUREX<i>.</i></span><div></div></div>
+<header><div class="wrap">
+  <a href="#/" class="logo">AUREX<i>.</i></a>
+  <nav id="nav"></nav>
+</div></header>
+<main id="app" style="min-height:70vh"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+const API = (location.protocol === 'file:' ? 'http://localhost:5000' : '') + '/api';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const inr = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Math.round(n || 0));
+const kmf = (n) => Number(n || 0).toLocaleString('en-IN') + ' km';
+const dfmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const name = (v) => `${v.manufacturer?.name || ''} ${v.model}`.trim();
+let meta = null, user = null;
+
+async function api(path, method = 'GET', body) {
+  let r;
+  try { r = await fetch(API + path, { method, credentials: 'include', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined }); }
+  catch { throw new Error('Cannot reach the server. Start the backend and open http://localhost:5000'); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.errors?.length ? d.errors.map((e) => e.message).join(' · ') : d.message || 'Request failed');
+  return d;
+}
+const qs = (o) => new URLSearchParams(Object.entries(o).filter(([, v]) => v !== '' && v != null)).toString();
+
+/* ---------- vehicle visuals: photo if it exists, otherwise a moody silhouette ---------- */
+const BODY = {
+  hatch: 'M22 122 L26 104 Q30 96 46 94 L112 88 Q132 58 176 52 L238 52 Q268 54 290 80 L350 88 Q372 92 376 108 L378 122 Z',
+  sedan: 'M20 122 L24 106 Q27 98 42 96 L112 88 Q138 60 180 54 L236 54 Q270 56 298 86 L362 94 Q380 98 382 110 L384 122 Z',
+  suv: 'M22 122 L24 98 Q27 88 44 86 L98 80 Q114 50 150 46 L270 46 Q300 48 318 76 L360 84 Q378 88 380 104 L382 122 Z',
+  sports: 'M16 122 L22 110 Q30 102 56 100 L132 94 Q168 66 214 62 Q256 62 292 88 L364 98 Q384 102 386 114 L386 122 Z',
+};
+const kind = (b = '') => (/sport/i.test(b) ? 'sports' : /suv/i.test(b) ? 'suv' : /hatch/i.test(b) ? 'hatch' : 'sedan');
+const hue = (s = '') => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+let gid = 0;
+function art(label, body, big) {
+  const k = kind(body), h = hue(label), id = 'g' + ++gid, d = BODY[k];
+  const wheels = [100, 304].map((x) => `<circle cx="${x}" cy="122" r="23" fill="#050505" stroke="#2a2620"/><circle cx="${x}" cy="122" r="12" fill="#17150f" stroke="#b89b5e" stroke-opacity=".55"/><circle cx="${x}" cy="122" r="3" fill="#b89b5e" opacity=".7"/>`).join('');
+  return `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label)}" style="background:#0d0c0a"><defs>
+  <radialGradient id="${id}b" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="hsl(${h} 28% 24%)"/><stop offset="1" stop-color="#0b0a09"/></radialGradient>
+  <linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2823"/><stop offset=".55" stop-color="#141310"/><stop offset="1" stop-color="#0a0908"/></linearGradient>
+  <linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#b89b5e" stop-opacity="0"/><stop offset=".5" stop-color="#d9c28b"/><stop offset="1" stop-color="#b89b5e" stop-opacity="0"/></linearGradient></defs>
+  <rect width="400" height="170" fill="url(#${id}b)"/><ellipse cx="200" cy="130" rx="150" ry="9" fill="#000" opacity=".55"/>
+  <path d="${d}" fill="url(#${id}c)" stroke="#3a352c"/><path d="${d}" fill="none" stroke="url(#${id}s)" stroke-width="1.2" transform="translate(0 -1)"/>${wheels}
+  <text x="16" y="160" fill="#8f8777" font-size="7" letter-spacing="2.2" font-family="Inter,Arial">${esc(label.toUpperCase())}</text></svg>`;
+}
+// <img> that swaps itself for the illustration if the photo file is missing
+function pic(url, label, body) {
+  return `<img src="${esc(url)}" alt="${esc(label)}" loading="lazy" data-art="${esc(label)}|${esc(body)}">`;
+}
+document.addEventListener('error', (e) => {
+  const t = e.target;
+  if (t.tagName === 'IMG' && t.dataset.art) { const [l, b] = t.dataset.art.split('|'); t.outerHTML = art(l, b); }
+}, true);
+const firstImg = (v) => [...(v.images || [])].sort((a, b) => a.order - b.order)[0];
+const thumb = (v) => { const im = firstImg(v); return im ? pic(im.url, name(v), v.bodyType) : art(name(v), v.bodyType); };
+
+function card(v) {
+  const used = v.condition !== 'New';
+  return `<a class="card" href="#/cars/${v._id}"><div class="img">${thumb(v)}</div>
+  <div style="padding-top:16px"><p class="tag">${esc(v.condition)}${v.status !== 'Available' ? ` <span class="mute">· ${esc(v.status)}</span>` : ''}</p>
+  <h3>${esc(name(v))}</h3><p class="mute" style="font-size:13px">${esc(v.variant)} · ${v.year} · ${esc(v.fuelType)} · ${esc(v.transmission)}${used ? ` · ${kmf(v.kmDriven)} · ${v.owners} owner${v.owners === 1 ? '' : 's'}` : ''}</p>
+  <p class="price">${inr(v.price)} <span class="mute" style="font:300 11px var(--sans)">${used ? 'listed price' : 'ex-showroom'}</span></p><span class="more">View details →</span></div></a>`;
+}
+const notice = (t, type = '') => (t ? `<div class="note ${type}" role="${type === 'err' ? 'alert' : 'status'}">${esc(t)}</div>` : '');
+const title = (h, sub) => `<div class="page"><h1>${esc(h)}</h1><div class="bar"></div>${sub ? `<p class="mute">${esc(sub)}</p>` : ''}</div>`;
+const staff = () => user && ['manager', 'admin'].includes(user.role);
+
+/* ---------- chrome ---------- */
+function chrome() {
+  const p = location.hash.split('?')[0];
+  const L = [['Home', '#/'], ['Browse', '#/cars'], ['New', '#/new'], ['Pre-Owned', '#/used'], ['Brands', '#/brands'], ['Contact', '#/contact']];
+  $('#nav').innerHTML = L.map(([t, h]) => `<a href="${h}" class="${p === h || (h === '#/' && p === '') ? 'on' : ''}">${t}</a>`).join('') +
+    (user ? `${staff() ? '<a href="#/staff">Staff</a>' : ''}<a href="#/account">Account</a><a href="#/logout">Logout</a>` : '<a href="#/login">Login</a>');
+  const s = meta?.site || {};
+  $('#foot').innerHTML = `<div><h4>${esc(s.dealershipName || 'Aurex Motors')}</h4><p>${esc(s.address)}</p><p class="mute" style="font-size:12px;margin-top:8px">Demonstration website. Vehicles, prices and contact details are fictional.</p></div>
+  <div><h4>Customer support</h4><p>${esc(s.phone)}</p><p>${esc(s.email)}</p><p>${esc(s.hours)}</p></div>
+  <div><h4>Legal</h4><a href="#/legal/terms">Terms and conditions</a><br><a href="#/legal/privacy">Privacy policy</a></div>`;
+}
+
+/* ---------- pages ---------- */
+async function home() {
+  const [f, a, u, all] = await Promise.all([api('/vehicles?condition=New&sort=price-desc&limit=8'), api('/vehicles?sort=newest&limit=4'), api('/vehicles?condition=Pre-Owned&availability=Available&limit=4'), api('/vehicles?limit=48')]);
+  const hero = `<svg viewBox="0 0 400 170" aria-hidden="true"><defs><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2823"/><stop offset=".6" stop-color="#12110e"/><stop offset="1" stop-color="#0a0908"/></linearGradient><linearGradient id="hs"><stop offset="0" stop-color="#b89b5e" stop-opacity="0"/><stop offset=".5" stop-color="#e3cd96"/><stop offset="1" stop-color="#b89b5e" stop-opacity="0"/></linearGradient></defs><ellipse cx="200" cy="132" rx="170" ry="8" fill="#000" opacity=".7"/><path d="${BODY.sports}" fill="url(#hb)" stroke="#3a352c"/><path d="${BODY.sports}" fill="none" stroke="url(#hs)" stroke-width="1.4" transform="translate(0 -1)"/>${[100, 304].map((x) => `<circle cx="${x}" cy="122" r="23" fill="#050505" stroke="#2a2620"/><circle cx="${x}" cy="122" r="12" fill="#17150f" stroke="#b89b5e" stroke-opacity=".6"/>`).join('')}</svg>`;
+  const cats = meta.categories.map((c) => {
+    const v = all.data.find((x) => x.bodyType === c.name);
+    return `<a href="#/cars?bodyType=${encodeURIComponent(c.name)}">${v ? thumb(v) : art(c.name, c.name)}<span>${esc(c.name)}s<br><small class="mute" style="font:300 12px var(--sans)">${all.data.filter((x) => x.bodyType === c.name).length} available</small></span></a>`;
+  }).join('');
+  const sec = (t, inner, act = '') => `<section class="blk"><div class="wrap"><div class="head"><h2>${t}</h2>${act}</div>${inner}</div></section>`;
+  return `<section class="hero">${hero}<div class="wrap"><p class="tag fade">New &amp; certified pre-owned</p><h1 class="fade">${esc(meta.site.tagline)}</h1>
+  <p class="mute" style="max-width:440px">A considered collection of new and pre-owned cars. Explore, calculate your EMI, and book a test drive.</p>
+  <p style="margin-top:34px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn p" href="#/cars">Browse cars</a><a class="btn" href="#/used">Pre-owned</a></p></div></section>` +
+  sec('Explore our collection', `<div class="cats">${cats}</div>`) +
+  sec('Manufacturers', `<div class="makers">${meta.manufacturers.map((m) => `<a href="#/cars?manufacturer=${m.slug}">${esc(m.name)}</a>`).join('')}</div>`, '<a class="tag" href="#/brands">All brands</a>') +
+  sec('Featured vehicles', `<div class="grid">${f.data.slice(2, 6).map(card).join('')}</div>`, '<a class="tag" href="#/new">All new cars</a>') +
+  sec('New arrivals', `<div class="grid">${a.data.map(card).join('')}</div>`) +
+  sec('Pre-owned collection', `<div class="grid">${u.data.map(card).join('')}</div>`, '<a class="tag" href="#/used">All pre-owned</a>');
+}
+
+async function browse(params, fixed = {}, heading = 'Browse cars', sub = 'Search and filter our new and pre-owned inventory.') {
+  const P = { ...params, ...fixed };
+  const d = await api('/vehicles?' + qs({ ...P, limit: 12 }));
+  const sel = (k, l, opts) => fixed[k] ? '' : `<label>${l}</label><select data-k="${k}"><option value="">All</option>${opts.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${P[k] === v ? 'selected' : ''}>${esc(t)}</option>`; }).join('')}</select>`;
+  const pg = d.pagination;
+  return `<div class="wrap">${title(heading, sub)}<div class="layout"><aside id="filters"><label>Search make, model or ID</label><input data-k="q" value="${esc(P.q || '')}" placeholder="e.g. Creta">
+  ${sel('condition', 'Condition', meta.options.conditions)}${sel('manufacturer', 'Manufacturer', meta.manufacturers.map((m) => [m.slug, m.name]))}${sel('bodyType', 'Body type', meta.categories.map((c) => c.name))}${sel('fuelType', 'Fuel type', meta.options.fuels)}${sel('transmission', 'Transmission', meta.options.transmissions)}
+  <label>Max price (₹)</label><input data-k="maxPrice" type="number" step="50000" value="${esc(P.maxPrice || '')}">
+  <label>Sort by</label><select data-k="sort">${[['newest', 'Newest listings'], ['price-asc', 'Price: Low to High'], ['price-desc', 'Price: High to Low'], ['year-desc', 'Year: Newest first']].map(([v, t]) => `<option value="${v}" ${(P.sort || 'newest') === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
+  <p style="margin-top:22px"><button class="btn s" id="apply">Apply</button> <a class="mute" style="font-size:13px;margin-left:10px;text-decoration:underline" href="#${location.hash.split('?')[0].slice(1)}">Reset</a></p></aside>
+  <div><p class="mute" style="margin-bottom:24px">${pg.total} vehicle${pg.total === 1 ? '' : 's'} found</p>
+  ${d.data.length ? `<div class="grid">${d.data.map(card).join('')}</div>` : '<p class="mute">No vehicles match these filters.</p>'}
+  ${pg.pages > 1 ? `<p style="margin-top:44px;display:flex;gap:12px;align-items:center">${pg.page > 1 ? `<a class="btn s" href="#${pageLink(P, pg.page - 1)}">Previous</a>` : ''}<span class="mute">Page ${pg.page} of ${pg.pages}</span>${pg.page < pg.pages ? `<a class="btn s" href="#${pageLink(P, pg.page + 1)}">Next</a>` : ''}</p>` : ''}</div></div></div>`;
+}
+const pageLink = (P, n) => `${location.hash.split('?')[0].slice(1)}?${qs({ ...P, page: n })}`;
+
+function emi(price, rate, months) {
+  const P = Math.max(0, price), n = Math.max(1, months), r = rate / 1200;
+  if (!P) return { emi: 0, total: 0, interest: 0 };
+  const e = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  return { emi: e, total: e * n, interest: e * n - P };
+}
+
+async function detail(id) {
+  const { vehicle: v } = await api('/vehicles/' + id);
+  const used = v.condition !== 'New', basis = used ? v.price : v.onRoadPrice || v.price;
+  const imgs = [...v.images].sort((a, b) => a.order - b.order);
+  const row = (k, x) => (x ? `<div class="row"><span>${k}</span><span>${x}</span></div>` : '');
+  const specs = Object.entries(v.specifications || {}).filter(([k]) => !['Engine', 'Seating'].includes(k));
+  const slots = meta.bookingRules.slots;
+  const bookable = v.status === 'Available';
+  return `<div class="wrap" style="padding-top:36px"><a class="mute" href="#/cars">← Back to results</a>
+  <div class="two" style="margin-top:26px"><div class="gallery"><div class="main" id="gmain">${imgs[0] ? pic(imgs[0].url, name(v), v.bodyType) : art(name(v), v.bodyType)}</div>
+  ${imgs.length > 1 ? `<div class="thumbs" id="thumbs">${imgs.map((im, i) => `<div class="${i === 0 ? 'on' : ''}" data-i="${i}">${pic(im.url, name(v), v.bodyType)}</div>`).join('')}</div>` : ''}</div>
+  <div><p class="tag">${esc(v.condition)} · Listing ${esc(v.listingId)}${v.status !== 'Available' ? ` <span class="mute">· ${esc(v.status)}</span>` : ''}</p><h1 style="font-size:46px;margin-top:8px">${esc(name(v))}</h1><p class="mute" style="margin-bottom:22px">${esc(v.variant)}</p>
+  ${v.status === 'Sold' ? notice('This vehicle has been sold. Test drives and offers are unavailable.', 'err') : ''}${v.status === 'Reserved' ? notice('This vehicle is currently reserved. Test drives are paused; you may still send an enquiry.') : ''}
+  ${row('Manufacturing year', v.year)}${row('Body type', esc(v.bodyType))}${row('Fuel', esc(v.fuelType))}${row('Transmission', esc(v.transmission))}
+  ${used ? row('Kilometres driven', kmf(v.kmDriven)) + row('Previous owners', v.owners) + row('Inspection', esc(v.inspectionStatus || 'Not provided')) : ''}
+  ${row('Engine', esc(v.engine))}${row('Seating capacity', v.seats && v.seats + ' seats')}${specs.map(([k, x]) => row(esc(k), esc(x))).join('')}${v.colours?.length ? row('Available colours', esc(v.colours.join(', '))) : ''}
+  <div style="margin-top:28px">${row(used ? 'Listed price' : 'Ex-showroom price', `<b style="font:500 30px var(--serif)">${inr(v.price)}</b>`)}${!used ? row('Estimated on-road price (estimate)', inr(v.onRoadPrice || v.price)) : ''}
+  <p class="mute" style="font-size:12px;margin-top:8px">${used ? 'Listed price set by the dealership. Transfer, insurance and other costs are extra.' : 'On-road price is an estimate and varies by state, variant and fuel type.'}</p></div>
+  ${v.description ? `<p class="mute" style="margin-top:22px;font-size:14px">${esc(v.description)}</p>` : ''}</div></div>
+
+  <section style="margin-top:80px;border-top:1px solid var(--line);padding-top:54px"><h2 style="font-size:40px;margin-bottom:8px">EMI &amp; down-payment calculator</h2><p class="mute">Calculated on the ${used ? 'listed price' : 'estimated on-road price'} of ${inr(basis)}.</p>
+  <div class="eq" id="emi" data-price="${basis}"><div><label>Down payment: <b id="dpv"></b></label><input type="range" id="dp" min="0" max="${basis}" step="10000" value="${Math.round(basis * 0.2 / 10000) * 10000}">
+  <label>Interest rate: <b id="rv"></b>% p.a.</label><input type="range" id="rt" min="6" max="20" step="0.1" value="${used ? 12 : 9.5}"><label>Tenure: <b id="tv"></b> months</label><input type="range" id="tn" min="12" max="84" step="6" value="60"></div>
+  <div class="panel"><p class="tag">Monthly EMI</p><p style="font:500 46px var(--serif)" id="eo"></p><div class="row"><span>Loan amount</span><span id="lo"></span></div><div class="row"><span>Total interest</span><span id="io"></span></div><div class="row"><span>Total payable</span><span id="to"></span></div><p class="mute" style="font-size:12px;margin-top:10px">Estimate only. Not a loan approval.</p></div></div></section>
+
+  <section class="eq" style="margin-top:80px;border-top:1px solid var(--line);padding-top:54px">
+  <div class="panel" id="tdbox"><h3>Book a test drive</h3>${bookable ? (user ? `<form id="tdf" data-v="${v._id}"><label>Full name</label><input name="name" required value="${esc(user.name)}"><label>Email</label><input name="email" type="email" required value="${esc(user.email)}"><label>Mobile</label><input name="phone" required pattern="[6-9][0-9]{9}" value="${esc(user.phone)}">
+  <label>Preferred date</label><input name="preferredDate" type="date" required><label>Time slot</label><select name="preferredTime">${slots.map((s) => `<option>${s}</option>`).join('')}</select><label>Message (optional)</label><textarea name="message" rows="2"></textarea><div id="tdm"></div><p style="margin-top:20px"><button class="btn p">Request test drive</button></p></form><p class="mute" style="font-size:12px;margin-top:10px">Closed Sundays. Requests are Pending until the dealership approves them.</p>` : `<p class="mute" style="margin:10px 0 18px">Please sign in to book.</p><a class="btn p" href="#/login?next=${encodeURIComponent(location.hash.slice(1))}">Login</a>`) : '<p class="mute">Test drives are not available for this vehicle right now.</p>'}</div>
+  <div class="panel"><h3>Enquiry or offer</h3>${user && v.status !== 'Archived' ? `<form id="inf" data-v="${v._id}"><label>Full name</label><input name="name" required value="${esc(user.name)}"><label>Email</label><input name="email" type="email" required value="${esc(user.email)}"><label>Mobile</label><input name="phone" required pattern="[6-9][0-9]{9}" value="${esc(user.phone)}">
+  <label>Type</label><select name="type">${meta.options.inquiryTypes.filter((t) => v.status !== 'Sold' || t !== 'Price Offer').map((t) => `<option>${t}</option>`).join('')}</select><label>Offer amount (₹, for price offers)</label><input name="offerAmount" type="number" min="1"><label>Message</label><textarea name="message" rows="3" required></textarea><div id="inm"></div><p style="margin-top:20px"><button class="btn p">Send</button></p></form>` : `<p class="mute" style="margin:10px 0 18px">Please sign in to send an enquiry.</p><a class="btn p" href="#/login?next=${encodeURIComponent(location.hash.slice(1))}">Login</a>`}</div></section></div>`;
+}
+
+function authForm(mode, next) {
+  const reg = mode === 'register';
+  return `<div class="wrap" style="padding:70px 24px"><form id="auth" data-mode="${mode}" data-next="${esc(next || '')}" style="max-width:420px;margin:auto"><h1 style="font-size:52px;margin-bottom:10px">${reg ? 'Create account' : 'Login'}</h1>
+  ${reg ? '<label>Full name</label><input name="name" required><label>Mobile (10 digits)</label><input name="phone" required pattern="[6-9][0-9]{9}">' : ''}
+  <label>Email</label><input name="email" type="email" required><label>Password${reg ? ' (8+ characters, letters and a number)' : ''}</label><input name="password" type="password" required ${reg ? 'minlength="8"' : ''}>
+  <div id="am"></div><p style="margin-top:24px"><button class="btn p">${reg ? 'Register' : 'Login'}</button></p>
+  <p class="mute" style="margin-top:22px;font-size:13px">${reg ? 'Already registered? <a style="text-decoration:underline" href="#/login">Login</a>' : 'No account? <a style="text-decoration:underline" href="#/register">Register</a><br><br>Demo: customer@aurex.demo / Customer@1234<br>Manager: manager@aurex.demo / Manager@1234<br>Admin: admin@aurex.demo / Admin@1234'}</p></form></div>`;
+}
+
+async function account(tab = 'bookings') {
+  if (!user) return location.replace('#/login?next=/account'), '';
+  const [b, i] = await Promise.all([api('/test-drives/my-bookings'), api('/inquiries/my-inquiries')]);
+  const v = (x) => (x.vehicle ? `<a style="text-decoration:underline" href="#/cars/${x.vehicle._id}">${esc(x.vehicle.manufacturer?.name)} ${esc(x.vehicle.model)}</a>` : '—');
+  return `<div class="wrap">${title('My account', `${user.name} · ${user.email}`)}<div class="tabs" id="tabs"><a data-t="bookings" class="${tab === 'bookings' ? 'on' : ''}">Test drives (${b.data.length})</a><a data-t="inquiries" class="${tab === 'inquiries' ? 'on' : ''}">Enquiries (${i.data.length})</a></div>
+  ${tab === 'bookings' ? (b.data.length ? `<table><tr><th>Ref</th><th>Vehicle</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr>${b.data.map((t) => `<tr><td>${esc(t.reference)}</td><td>${v(t)}</td><td>${dfmt(t.preferredDate)}</td><td>${esc(t.preferredTime)}</td><td>${esc(t.status)}</td><td>${['Pending', 'Approved', 'Rescheduled'].includes(t.status) ? `<button class="btn s" data-cancel="${t._id}">Cancel</button>` : ''}</td></tr>`).join('')}</table>` : '<p class="mute">No test drives yet.</p>')
+  : (i.data.length ? `<table><tr><th>Ref</th><th>Vehicle</th><th>Type</th><th>Message</th><th>Status</th></tr>${i.data.map((x) => `<tr><td>${esc(x.reference)}</td><td>${v(x)}</td><td>${esc(x.type)}${x.offerAmount ? '<br>' + inr(x.offerAmount) : ''}</td><td>${esc(x.message)}</td><td>${esc(x.status)}</td></tr>`).join('')}</table>` : '<p class="mute">No enquiries yet.</p>')}</div>`;
+}
+
+async function staffPage(tab = 'drives') {
+  if (!staff()) return `<div class="wrap">${title('Access denied', 'Staff accounts only. Login as manager@aurex.demo.')}</div>`;
+  const [t, i, d] = await Promise.all([api('/test-drives'), api('/inquiries'), user.role === 'admin' ? api('/admin/dashboard') : Promise.resolve(null)]);
+  const veh = (x) => (x.vehicle ? `${esc(x.vehicle.manufacturer?.name)} ${esc(x.vehicle.model)}` : '—');
+  return `<div class="wrap">${title('Staff panel', `${user.name} · ${user.role}`)}
+  ${d ? `<p class="mute" style="margin-bottom:10px">Vehicles: ${Object.entries(d.vehiclesByStatus).map(([k, n]) => `${k} ${n}`).join(' · ')} &nbsp;|&nbsp; Users: ${Object.entries(d.users).map(([k, n]) => `${k} ${n}`).join(' · ')}</p>` : ''}
+  <div class="tabs" id="tabs"><a data-t="drives" class="${tab === 'drives' ? 'on' : ''}">Test drives (${t.data.length})</a><a data-t="inq" class="${tab === 'inq' ? 'on' : ''}">Enquiries (${i.data.length})</a></div>
+  ${tab === 'drives' ? `<table><tr><th>Ref</th><th>Customer</th><th>Vehicle</th><th>When</th><th>Status</th><th>Action</th></tr>${t.data.map((x) => `<tr><td>${esc(x.reference)}</td><td>${esc(x.name)}<br><span class="mute">${esc(x.phone)}</span></td><td>${veh(x)}</td><td>${dfmt(x.preferredDate)} ${esc(x.preferredTime)}</td><td>${esc(x.status)}</td><td>${x.status === 'Cancelled' ? '' : ['Approved', 'Rejected'].map((s) => `<button class="btn s" data-td="${x._id}" data-s="${s}">${s === 'Approved' ? 'Approve' : 'Reject'}</button>`).join(' ')}</td></tr>`).join('')}</table>`
+  : `<table><tr><th>Ref</th><th>Customer</th><th>Vehicle</th><th>Message</th><th>Status</th></tr>${i.data.map((x) => `<tr><td>${esc(x.reference)}</td><td>${esc(x.name)}<br><span class="mute">${esc(x.phone)}</span></td><td>${veh(x)}</td><td>${esc(x.type)}${x.offerAmount ? ' · ' + inr(x.offerAmount) : ''}<br><span class="mute">${esc(x.message)}</span></td><td><select data-inq="${x._id}">${['New', 'In Progress', 'Responded', 'Accepted', 'Rejected', 'Closed'].map((s) => `<option ${s === x.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table>`}</div>`;
+}
+
+const LEGAL = { terms: ['Terms and conditions', 'This is a demonstration website. Listings, prices and availability are illustrative. A test-drive request is not confirmed until approved by the dealership, and no purchase or payment can be made online. EMI figures are estimates only.'], privacy: ['Privacy policy', 'We store the contact details you submit (name, email, phone) only to handle your test-drive requests and enquiries. Access is limited to authorised dealership staff. Replace this text with the dealership’s real policy before going live.'] };
+
+/* ---------- router ---------- */
+let tab = null;
+async function route() {
+  const [path, query = ''] = location.hash.replace(/^#/, '').split('?');
+  const params = Object.fromEntries(new URLSearchParams(query));
+  const seg = path.split('/').filter(Boolean);
+  const app = $('#app');
+  try {
+    let html;
+    if (!seg.length) html = await home();
+    else if (seg[0] === 'cars' && seg[1]) html = await detail(seg[1]);
+    else if (seg[0] === 'cars') html = await browse(params);
+    else if (seg[0] === 'new') html = await browse(params, { condition: 'New' }, 'New cars', 'Brand-new vehicles. Prices are ex-showroom; on-road prices are estimates.');
+    else if (seg[0] === 'used') html = await browse(params, { condition: 'Pre-Owned' }, 'Pre-owned cars', 'Pre-owned details are supplied by the dealership.');
+    else if (seg[0] === 'brands') html = `<div class="wrap">${title('Manufacturers', 'Select a manufacturer to see its vehicles.')}${[['Popular brands', false], ['Premium and luxury', true]].map(([t, p]) => `<h2 style="font-size:30px;margin:30px 0 18px">${t}</h2><div class="cats" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${meta.manufacturers.filter((m) => m.isPremium === p).map((m) => `<a href="#/cars?manufacturer=${m.slug}" style="aspect-ratio:auto;padding:24px"><span style="position:static;background:none;padding:0;font-size:22px">${esc(m.name)}<br><small class="mute" style="font:300 12px var(--sans)">${esc(m.country)}</small></span></a>`).join('')}</div>`).join('')}</div>`;
+    else if (seg[0] === 'contact') html = `<div class="wrap">${title('Contact', 'Demonstration contact details.')}<div class="eq" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div><p class="tag">Showroom</p><p>${esc(meta.site.address)}</p></div><div><p class="tag">Call or email</p><p>${esc(meta.site.phone)}<br>${esc(meta.site.email)}</p></div><div><p class="tag">Hours</p><p>${esc(meta.site.hours)}</p></div></div><p class="mute" style="max-width:640px;margin-top:44px">${esc(meta.site.about)}</p></div>`;
+    else if (seg[0] === 'login' || seg[0] === 'register') html = authForm(seg[0], params.next);
+    else if (seg[0] === 'logout') { await api('/auth/logout', 'POST').catch(() => {}); user = null; return (location.hash = '#/'); }
+    else if (seg[0] === 'account') html = await account(tab || 'bookings');
+    else if (seg[0] === 'staff') html = await staffPage(tab || 'drives');
+    else if (seg[0] === 'legal') { const [t, b] = LEGAL[seg[1]] || ['Not found', 'This page does not exist.']; html = `<div class="wrap" style="max-width:720px">${title(t)}<p class="mute">${esc(b)}</p></div>`; }
+    else html = `<div class="wrap">${title('Page not found')}</div>`;
+    app.innerHTML = `<div class="fade">${html}</div>`;
+  } catch (e) {
+    app.innerHTML = `<div class="wrap">${title('Something went wrong')}${notice(e.message, 'err')}<a class="btn" href="#/">Back home</a></div>`;
+  }
+  chrome();
+  if (!tab) window.scrollTo(0, 0);
+  tab = null;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-i],[data-t],[data-cancel],[data-td],#apply');
+  if (!t) return;
+  if (t.matches('#thumbs>*')) {
+    $('#thumbs .on')?.classList.remove('on'); t.classList.add('on'); $('#gmain').innerHTML = t.innerHTML;
+  } else if (t.dataset.t) { tab = t.dataset.t; route(); }
+  else if (t.dataset.cancel) { try { await api(`/test-drives/${t.dataset.cancel}/cancel`, 'PATCH'); tab = 'bookings'; route(); } catch (x) { alert(x.message); } }
+  else if (t.dataset.td) { try { await api(`/test-drives/${t.dataset.td}/status`, 'PATCH', { status: t.dataset.s }); tab = 'drives'; route(); } catch (x) { alert(x.message); } }
+  else if (t.id === 'apply') {
+    const o = {}; document.querySelectorAll('#filters [data-k]').forEach((el) => (o[el.dataset.k] = el.value));
+    location.hash = location.hash.split('?')[0] + '?' + qs(o);
+  }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('#filters input')) $('#apply').click(); });
+document.addEventListener('change', async (e) => {
+  if (e.target.dataset.inq) { try { await api(`/inquiries/${e.target.dataset.inq}/status`, 'PATCH', { status: e.target.value }); } catch (x) { alert(x.message); } }
+});
+document.addEventListener('input', (e) => { if (e.target.closest('#emi')) updateEmi(); });
+function updateEmi() {
+  const b = $('#emi'); if (!b) return;
+  const price = +b.dataset.price, dp = +$('#dp').value, r = +$('#rt').value, n = +$('#tn').value, c = emi(price - dp, r, n);
+  $('#dpv').textContent = inr(dp); $('#rv').textContent = r; $('#tv').textContent = n;
+  $('#eo').textContent = inr(c.emi); $('#lo').textContent = inr(price - dp); $('#io').textContent = inr(c.interest); $('#to').textContent = inr(c.total);
+}
+document.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, data = Object.fromEntries(new FormData(f));
+  const msg = (id, t, type) => ($(id).innerHTML = notice(t, type));
+  try {
+    if (f.id === 'auth') {
+      const d = await api('/auth/' + f.dataset.mode, 'POST', data); user = d.user;
+      location.hash = f.dataset.next?.startsWith('/') ? '#' + f.dataset.next : user.role === 'admin' || user.role === 'manager' ? '#/staff' : '#/account';
+    } else if (f.id === 'tdf') {
+      const d = await api('/test-drives', 'POST', { ...data, vehicle: f.dataset.v }); msg('#tdm', `${d.message} Reference ${d.testDrive.reference}.`, 'ok'); f.reset();
+    } else if (f.id === 'inf') {
+      if (!data.offerAmount) delete data.offerAmount;
+      const d = await api('/inquiries', 'POST', { ...data, vehicle: f.dataset.v }); msg('#inm', `${d.message} Reference ${d.inquiry.reference}.`, 'ok'); f.reset();
+    }
+  } catch (x) { msg(f.id === 'tdf' ? '#tdm' : f.id === 'inf' ? '#inm' : '#am', x.message, 'err'); }
+});
+window.addEventListener('hashchange', async () => { await route(); updateEmi(); });
+
+(async function init() {
+  const t0 = Date.now();
+  try { [meta, user] = await Promise.all([api('/meta'), api('/auth/me').then((d) => d.user).catch(() => null)]); }
+  catch (e) { $('#app').innerHTML = `<div class="wrap" style="padding:80px 24px">${notice(e.message, 'err')}</div>`; }
+  if (meta) { await route(); updateEmi(); }
+  setTimeout(() => { const l = $('#loader'); l.style.opacity = 0; setTimeout(() => l.remove(), 600); }, Math.max(0, 900 - (Date.now() - t0)));
+})();
+</script>
+</body>
+</html>
