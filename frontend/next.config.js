@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-const backend = process.env.https://car-dealer-webiste-software-engineering.onrender.com;
+const backend = process.env.BACKEND_URL;
 
 module.exports = {
   reactStrictMode: true,
